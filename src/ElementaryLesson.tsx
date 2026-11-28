@@ -1088,7 +1088,7 @@ function ScreenShareSelect({
   };
 
   return (
-    <span className="screen-select" ref={rootRef}>
+    <span className={`screen-select elementary-screen-select ${open ? 'is-open' : ''}`} ref={rootRef}>
       <button
         aria-controls={listId}
         aria-expanded={open}

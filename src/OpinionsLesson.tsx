@@ -39,6 +39,7 @@ export function OpinionsActivity({
   switch (activity) {
     case 'opinions-survey': return <SurveyPage />;
     case 'opinions-reporting': return <ReportedStatements />;
+    case 'opinions-grammar-extra': return <GrammarExtraPage />;
     case 'opinions-media': return <MediaPage />;
     case 'opinions-questions': return <ReportedQuestions />;
     case 'opinions-adjectives': return <AdjectivesPage />;
@@ -178,6 +179,88 @@ function ReportedStatements() {
         { prompt: '“I can call tomorrow,” Maya said.', answer: 'Maya said that she could call the next day.', options: ['Maya said that she could call the next day.', 'Maya told that she can call tomorrow.', 'Maya said me she called tomorrow.'] },
         { prompt: '“We have finished,” they told me.', answer: 'They told me that they had finished.', options: ['They told me that they had finished.', 'They said me that they finished.', 'They told that they have finished.'] },
         { prompt: '“I will not change my opinion,” Ben insisted.', answer: 'Ben insisted that he would not change his opinion.', options: ['Ben insisted that he would not change his opinion.', 'Ben suggested he does not change it.', 'Ben replied that I will not change it.'] },
+      ]} />
+    </section>
+  );
+}
+
+function GrammarExtraPage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="Grammar Extra · page 142" title="Reported statements and questions: extra practice" />
+      <TheoryBox title="1. Back-shift of tense" points={[
+        'Present simple → past simple: “I am tired.” → She said she was tired.',
+        'Present perfect or past simple → past perfect: “I had a great day.” → She said she had had a great day.',
+        'Present continuous → past continuous; past continuous → past perfect continuous.',
+        'can → could; will → would. The meaning and time of the original words determine whether a change is needed.',
+      ]} />
+      <article className="language-hint"><h3>Подсказка</h3><p>Сдвиг времени нужен, когда мы пересказываем более ранние слова из точки в прошлом. Сначала определите исходное время, затем сделайте один шаг назад. Одновременно проверьте местоимения и слова времени.</p></article>
+      <ChoiceGrid title="Practice 1: choose the correct back-shift" questions={[
+        { prompt: '“I am really tired.” She said...', answer: 'she was really tired.', options: ['she was really tired.', 'she is really tired.', 'she had really tired.'] },
+        { prompt: '“I cut my finger.” She said...', answer: 'she had cut her finger.', options: ['she had cut her finger.', 'she cut my finger.', 'she has cut her finger.'] },
+        { prompt: '“I was trying to open the tin.” She said...', answer: 'she had been trying to open the tin.', options: ['she had been trying to open the tin.', 'she was try to open the tin.', 'she has been trying to open the tin.'] },
+        { prompt: '“I cannot be bothered to cook.” She said...', answer: 'she could not be bothered to cook.', options: ['she could not be bothered to cook.', 'she cannot bothered to cook.', 'she would not be bothered cooking.'] },
+        { prompt: '“I will order a takeaway.” He said...', answer: 'he would order a takeaway.', options: ['he would order a takeaway.', 'he will ordered a takeaway.', 'he had order a takeaway.'] },
+      ]} />
+
+      <TheoryBox title="2. Pronouns and time or place expressions" points={[
+        'Pronouns and possessives change according to who reports the words: I / my may become she / her or he / his.',
+        'here → there; today → that day; tomorrow → the next / following day; yesterday → the previous day.',
+        'now → then; this → that; these → those.',
+      ]} />
+      <GapSelect title="Practice 2: change the reference words" options={['she', 'her', 'my', 'there', 'the next day', 'that day', 'then', 'those']} questions={[
+        { prompt: 'Ana said, “I do not believe you.” → Ana said ___ did not believe me.', answer: 'she' },
+        { prompt: 'My mother said, “I understand your ideas.” → She said she understood ___ ideas.', answer: 'my' },
+        { prompt: '“Can you come here?” → He asked if I could go ___.', answer: 'there' },
+        { prompt: '“We can talk tomorrow.” → I told her we could talk ___.', answer: 'the next day' },
+        { prompt: '“I am busy today.” → She said she was busy ___.', answer: 'that day' },
+        { prompt: '“I cannot speak now.” → He said he could not speak ___.', answer: 'then' },
+        { prompt: '“These shoes are new.” → She said ___ shoes were new.', answer: 'those' },
+      ]} />
+
+      <TheoryBox title="3. Reporting verbs" points={[
+        'say + clause: She said (that) it was her fault.',
+        'tell + person + clause: She told me (that) she was tired.',
+        'admit, claim, explain, insist, reply and suggest have their own patterns. Do not automatically put a person after every reporting verb.',
+      ]} />
+      <GapSelect title="Practice 3: choose the reporting verb" options={['said', 'told', 'admitted', 'claimed', 'explained', 'insisted', 'replied', 'suggested']} questions={[
+        { prompt: 'She ___ me that she had not been thinking.', answer: 'told' },
+        { prompt: 'She ___ that the mistake was her fault.', answer: 'admitted' },
+        { prompt: 'He ___ that he was completely innocent.', answer: 'claimed' },
+        { prompt: 'She ___ that she had been very tired.', answer: 'explained' },
+        { prompt: 'He ___ that he would pay for dinner.', answer: 'insisted' },
+        { prompt: 'Maya ___ that we should meet earlier.', answer: 'suggested' },
+      ]} />
+
+      <TheoryBox title="4. Reported questions" points={[
+        'Use subject + verb word order and remove do / does / did.',
+        'Keep the question word in wh- questions: “Where do you come from?” → He asked where I came from.',
+        'Use if or whether for yes/no questions: “Have you been here long?” → He asked whether I had been there long.',
+      ]} />
+      <ChoiceGrid title="Practice 4: report the questions" questions={[
+        { prompt: '“How are you?”', answer: 'He asked me how I was.', options: ['He asked me how I was.', 'He asked me how was I.', 'He asked how am I.'] },
+        { prompt: '“Have you been here long?”', answer: 'He asked whether I had been there long.', options: ['He asked whether I had been there long.', 'He asked had I been here long.', 'He asked whether have I been there long.'] },
+        { prompt: '“Where do you come from?”', answer: 'He asked where I came from.', options: ['He asked where I came from.', 'He asked where did I come from.', 'He asked if where I came from.'] },
+        { prompt: '“Did you call Anna?”', answer: 'She asked if I had called Anna.', options: ['She asked if I had called Anna.', 'She asked did I call Anna.', 'She asked if had I called Anna.'] },
+      ]} />
+
+      <TheoryBox title="5. Reported imperatives" points={[
+        'tell / ask + person + to + infinitive: “Hurry up!” → He asked them to hurry up.',
+        'For a negative imperative use not to: “Do not worry.” → She told him not to worry.',
+      ]} />
+      <ChoiceGrid title="Practice 5: report the instructions" questions={[
+        { prompt: '“Please sit down.”', answer: 'She asked me to sit down.', options: ['She asked me to sit down.', 'She asked that I sit down?', 'She told to me sit down.'] },
+        { prompt: '“Do not touch that.”', answer: 'He told us not to touch that.', options: ['He told us not to touch that.', 'He said us do not touch that.', 'He asked not touch that.'] },
+        { prompt: '“Wait for me!”', answer: 'She told him to wait for her.', options: ['She told him to wait for her.', 'She said him wait for me.', 'She asked that he waited her.'] },
+      ]} />
+
+      <ChoiceGrid title="Test yourself · Units 7-9" questions={[
+        { prompt: 'She said that she ___ bought some new clothes.', answer: "'d", options: ["'ll", "'d", "'ve"] },
+        { prompt: 'We asked him ___ he had ever had problems.', answer: 'whether', options: ['whether', 'when', 'how'] },
+      ]} />
+      <OpenPrompts title="Production" prompts={[
+        'Write three true statements about yourself. Exchange them and report your partner’s words.',
+        'Write two questions and one instruction. Ask a partner, then report the answers and instruction.',
       ]} />
     </section>
   );
@@ -480,7 +563,7 @@ function ScreenShareSelect({ value, options, onChange, ariaLabel }: { value: str
     requestAnimationFrame(() => triggerRef.current?.focus());
   };
   return (
-    <span className="screen-select" ref={rootRef}>
+    <span className={`screen-select screen-share-stable ${open ? 'is-open' : ''}`} ref={rootRef}>
       <button aria-controls={listId} aria-expanded={open} aria-haspopup="listbox" aria-label={ariaLabel} className="screen-select-trigger" onClick={() => open ? setOpen(false) : openMenu()} ref={triggerRef} role="combobox" type="button">
         <span className={value ? '' : 'screen-select-placeholder'}>{value || 'Choose'}</span><span className="screen-select-chevron" aria-hidden="true" />
       </button>

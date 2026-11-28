@@ -741,6 +741,20 @@ li {
   font-weight: 700;
 }
 
+/* Screen-share-safe menus stay in the document flow so capture software
+   includes the options together with the exercise card. */
+.elementary-screen-select.is-open,
+.screen-share-stable.is-open {
+  display: grid;
+}
+
+.elementary-screen-select .screen-select-menu,
+.screen-share-stable .screen-select-menu {
+  position: static;
+  z-index: auto;
+  margin-top: 5px;
+}
+
 .job-show-grid {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) 190px 190px;

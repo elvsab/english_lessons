@@ -25,6 +25,7 @@ type ActivityKey =
   | 'dictionary-labels'
   | 'opinions-survey'
   | 'opinions-reporting'
+  | 'opinions-grammar-extra'
   | 'opinions-media'
   | 'opinions-questions'
   | 'opinions-adjectives'
@@ -155,6 +156,7 @@ const lessons: Lesson[] = [
       { key: 'overview', title: 'Lesson map', eyebrow: 'Start' },
       { key: 'opinions-survey', title: 'Men and women', eyebrow: 'Pages 76-77' },
       { key: 'opinions-reporting', title: 'Reported statements', eyebrow: 'Grammar' },
+      { key: 'opinions-grammar-extra', title: 'Grammar Extra', eyebrow: 'Page 142' },
       { key: 'opinions-media', title: 'Books, films & music', eyebrow: 'Listening' },
       { key: 'opinions-questions', title: 'Reported questions', eyebrow: 'Grammar' },
       { key: 'opinions-adjectives', title: '-ed / -ing adjectives', eyebrow: 'Vocabulary' },
