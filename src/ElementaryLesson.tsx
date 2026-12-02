@@ -12,7 +12,7 @@ type ChoiceQuestion = { prompt: string; answer: string; options: string[] };
 type GapQuestion = { prompt: string; answer: string };
 type MatrixRow = { label: string; answers: boolean[] };
 
-function shuffleOptions(options: string[]) {
+function shuffleOptions<T>(options: T[]) {
   const shuffled = [...options];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
@@ -229,8 +229,8 @@ function ClassroomPage() {
   return (
     <section className="stack">
       <PageTitle eyebrow="1C · PDF page 9" title="Open your books, please" />
-      <GapSelect title="Vocabulary 1a: match classroom words to numbers" options={['1', '2', '3', '4', '5', '6', '7', '8', '9']} questions={[
-        { prompt: 'door', answer: '1' }, { prompt: 'window', answer: '2' }, { prompt: 'picture', answer: '3' }, { prompt: 'board', answer: '4' }, { prompt: 'wall', answer: '5' }, { prompt: 'chair', answer: '6' }, { prompt: 'computer', answer: '7' }, { prompt: 'table', answer: '8' }, { prompt: 'desk', answer: '9' },
+      <CardMatchExercise title="Vocabulary 1a: match classroom words to numbers" leftLabel="Words" rightLabel="Picture numbers" pairs={[
+        ['door', '1'], ['window', '2'], ['picture', '3'], ['board', '4'], ['wall', '5'], ['chair', '6'], ['computer', '7'], ['table', '8'], ['desk', '9'],
       ]} />
       <TrackTask tracks={['1.31', '1.34']} title="Classroom language">Check the classroom objects, then listen and follow the teacher’s instructions.</TrackTask>
       <TheoryBox title="Alphabet sounds" points={[
@@ -278,8 +278,8 @@ function HotelPage() {
   return (
     <section className="stack">
       <PageTitle eyebrow="Practical English · PDF page 11" title="Arriving in London" />
-      <GapSelect title="Vocabulary 1: match hotel words and symbols" options={['1', '2', '3', '4', '5', '6']} questions={[
-        { prompt: 'a single room', answer: '1' }, { prompt: 'the ground floor', answer: '2' }, { prompt: 'reception', answer: '3' }, { prompt: 'the bar', answer: '4' }, { prompt: 'a double room', answer: '5' }, { prompt: 'the lift', answer: '6' },
+      <CardMatchExercise title="Vocabulary 1: match hotel words and symbols" leftLabel="Hotel words" rightLabel="Symbol numbers" pairs={[
+        ['a single room', '1'], ['the ground floor', '2'], ['reception', '3'], ['the bar', '4'], ['a double room', '5'], ['the lift', '6'],
       ]} />
       <TrackTask tracks={['1.43']} title="Hotel vocabulary">Listen and check the six hotel words.</TrackTask>
       <TrackTask tracks={['1.44']} title="Introduction: Jenny and Rob">Watch or listen, mark the statements true or false, and explain the false statements.</TrackTask>
@@ -503,11 +503,9 @@ function FeelingsPage() {
     <section className="stack">
       <PageTitle eyebrow="2C · PDF page 17 · Student's Book page 16" title="After 300 metres, turn right" />
       <LessonVisual src="./images/elementary/feelings.png" alt="Eleven faces showing different feelings" caption="Match each feeling to a numbered picture" showFull />
-      <GapSelect title="Vocabulary 1a: match the feelings and pictures" options={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11']} questions={[
-        { prompt: 'hungry', answer: '6' }, { prompt: 'hot', answer: '4' }, { prompt: 'angry', answer: '5' },
-        { prompt: 'tired', answer: '7' }, { prompt: 'sad', answer: '10' }, { prompt: 'thirsty', answer: '3' },
-        { prompt: 'cold', answer: '8' }, { prompt: 'bored', answer: '11' }, { prompt: 'happy', answer: '2' },
-        { prompt: 'stressed', answer: '9' }, { prompt: 'worried', answer: '1' },
+      <CardMatchExercise title="Vocabulary 1a: match the feelings and pictures" leftLabel="Feelings" rightLabel="Picture numbers" pairs={[
+        ['hungry', '6'], ['hot', '4'], ['angry', '5'], ['tired', '7'], ['sad', '10'], ['thirsty', '3'],
+        ['cold', '8'], ['bored', '11'], ['happy', '2'], ['stressed', '9'], ['worried', '1'],
       ]} />
       <TheoryBox title="Feelings with be" points={[
         'Use be + adjective: I am hungry. She is tired. They are worried.',
@@ -782,11 +780,9 @@ function BritainReadingPage() {
     <section className="stack">
       <PageTitle eyebrow="3A · PDF page 22 · Student's Book page 21" title="Starbucks, summer, and other things I love about Britain" />
       <LessonVisual src="./images/elementary/britain-reading.jpg" alt="Six numbered photos and an article about life in Britain" caption="Photos 1-6: find the people, places and objects" showFull />
-      <GapSelect title="Reading 4a: match the items to photos 1-6" options={['1', '2', '3', '4', '5', '6']} questions={[
-        { prompt: 'a cash machine / ATM', answer: '3' }, { prompt: 'a cup of coffee', answer: '6' },
-        { prompt: 'a zebra crossing', answer: '2' }, { prompt: 'a driver', answer: '4' },
-        { prompt: 'a chemist', answer: '5' }, { prompt: 'a cyclist', answer: '1' },
-        { prompt: 'a waiter', answer: '6' }, { prompt: 'a pedestrian', answer: '2' },
+      <CardMatchExercise title="Reading 4a: match the items to photos 1-6" leftLabel="Items" rightLabel="Photo numbers" pairs={[
+        ['a cash machine / ATM', '3'], ['a cup of coffee', '6'], ['a zebra crossing', '2'], ['a driver', '4'],
+        ['a chemist', '5'], ['a cyclist', '1'], ['a waiter', '6'], ['a pedestrian', '2'],
       ]} />
       <TrackTask tracks={['2.7']} title="Reading and listening 4b">Read and listen to Mark Vanhoenacker's article, then answer the true-or-false questions.</TrackTask>
       <InteractiveCard title="The article">
@@ -810,7 +806,7 @@ function BritainReadingPage() {
         tf('6. Summers in Britain are very hot.', false),
         tf("7. In Starbucks in Britain waiters don't use your first name.", true),
       ]} />
-      <MatchPairs title="Reading 4c: verbs from the article" pairs={[
+      <CardMatchExercise title="Reading 4c: match the verbs and meanings" leftLabel="Verbs" rightLabel="Meanings" pairs={[
         ['walk', 'move on foot'], ['pay', 'give money for something'], ['drive', 'control a car'], ['sell', 'give something for money'],
         ['give', 'hand something to another person'], ['need', 'require something'], ['buy', 'get something by paying'],
         ['use', 'do something with a tool or service'], ['prefer', 'like one thing more'], ['feel', 'experience an emotion'], ['call', 'say or announce a name'],
@@ -907,8 +903,8 @@ function UniformsPage() {
         'Write three sentences about your partner using he or she.',
       ]} />
       <LessonVisual src="./images/elementary/uniforms-reading.jpg" alt="Jon, Marie and Sarah in three different uniforms with their opinions" caption="Uniforms - for or against? Match texts 1-3 to the people" showFull />
-      <GapSelect title="Reading 6a: match each text to a person" options={['Jon', 'Marie', 'Sarah']} questions={[
-        { prompt: 'Text 1', answer: 'Sarah' }, { prompt: 'Text 2', answer: 'Marie' }, { prompt: 'Text 3', answer: 'Jon' },
+      <CardMatchExercise title="Reading 6a: match each text to a person" leftLabel="Texts" rightLabel="People" pairs={[
+        ['Text 1', 'Sarah'], ['Text 2', 'Marie'], ['Text 3', 'Jon'],
       ]} />
       <MatchPairs title="Reading 6b: highlighted clothes and phrases" pairs={[
         ['tie', 'formal cloth worn around the neck'], ['skirt', 'clothing from the waist without separate legs'],
@@ -1166,8 +1162,60 @@ function GapSelect({ title, questions, options }: { title: string; questions: Ga
 }
 
 function MatchPairs({ title, pairs }: { title: string; pairs: [string, string][] }) {
-  const options = pairs.map((pair) => pair[1]);
-  return <GapSelect title={title} options={options} questions={pairs.map(([prompt, answer]) => ({ prompt, answer }))} />;
+  return <CardMatchExercise title={title} leftLabel="Words" rightLabel="Matches" pairs={pairs} />;
+}
+
+function CardMatchExercise({
+  title,
+  pairs,
+  leftLabel = 'Items',
+  rightLabel = 'Matches',
+}: {
+  title: string;
+  pairs: [string, string][];
+  leftLabel?: string;
+  rightLabel?: string;
+}) {
+  const [rightCards] = useState(() => shuffleOptions(pairs.map(([, label], index) => ({ id: index, label }))));
+  const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
+  const [matches, setMatches] = useState<Record<number, number>>({});
+  const [feedback, setFeedback] = useState('Choose an item on the left, then choose its match.');
+
+  const matchedRightCards = new Set(Object.values(matches));
+  const chooseRightCard = (rightId: number, rightLabelText: string) => {
+    if (selectedLeft === null || matchedRightCards.has(rightId)) return;
+    const [leftText, correctLabel] = pairs[selectedLeft];
+    if (rightLabelText === correctLabel) {
+      setMatches((current) => ({ ...current, [selectedLeft]: rightId }));
+      setFeedback(`Correct: ${leftText} - ${rightLabelText}`);
+      setSelectedLeft(null);
+    } else {
+      setFeedback(`Try again: ${leftText} does not match “${rightLabelText}”.`);
+      setSelectedLeft(null);
+    }
+  };
+
+  return (
+    <InteractiveCard title={title}>
+      <div className="card-match-board">
+        <div className="card-match-column">
+          <strong>{leftLabel}</strong>
+          {pairs.map(([leftText], index) => {
+            const isMatched = matches[index] !== undefined;
+            return <button className={`card-match-tile ${selectedLeft === index ? 'selected' : ''} ${isMatched ? 'matched' : ''}`} disabled={isMatched} key={`${leftText}-${index}`} onClick={() => { setSelectedLeft(index); setFeedback(`Now choose the match for “${leftText}”.`); }} type="button">{leftText}</button>;
+          })}
+        </div>
+        <div className="card-match-column">
+          <strong>{rightLabel}</strong>
+          {rightCards.map(({ id, label }) => {
+            const isMatched = matchedRightCards.has(id);
+            return <button className={`card-match-tile ${isMatched ? 'matched' : ''}`} disabled={isMatched} key={`${label}-${id}`} onClick={() => chooseRightCard(id, label)} type="button">{label}</button>;
+          })}
+        </div>
+      </div>
+      <p className="result" aria-live="polite">{Object.keys(matches).length}/{pairs.length} matched · {feedback}</p>
+    </InteractiveCard>
+  );
 }
 
 function OpenPrompts({ title, prompts, compact = false }: { title: string; prompts: string[]; compact?: boolean }) {

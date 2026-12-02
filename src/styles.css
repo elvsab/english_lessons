@@ -741,6 +741,50 @@ li {
   font-weight: 700;
 }
 
+.card-match-board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.card-match-column {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.card-match-column > strong {
+  padding: 0 4px 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.card-match-tile {
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--ink);
+  text-align: left;
+}
+
+.card-match-tile:hover:not(:disabled),
+.card-match-tile.selected {
+  border-color: var(--blue-dark);
+  background: var(--blue);
+}
+
+.card-match-tile.matched {
+  border-color: rgba(68, 117, 88, 0.42);
+  background: var(--sage);
+  color: var(--sage-dark);
+  font-weight: 700;
+  opacity: 1;
+}
+
 /* Screen-share-safe menus stay in the document flow so capture software
    includes the options together with the exercise card. */
 .elementary-screen-select.is-open,
