@@ -50,6 +50,8 @@ export function ElementaryActivity({
     case 'elementary-britain-reading': return <BritainReadingPage />;
     case 'elementary-work-play': return <WorkPlayPage />;
     case 'elementary-uniforms': return <UniformsPage />;
+    case 'elementary-love-online': return <LoveOnlinePage />;
+    case 'elementary-question-words': return <QuestionWordsPage />;
     case 'vocabulary': return <Vocabulary words={savedWords} onRemoveWord={onRemoveWord} />;
     default: return <Overview />;
   }
@@ -59,7 +61,7 @@ function Overview() {
   return (
     <section className="content-grid">
       <article className="panel intro-panel">
-        <p className="kicker">English File Elementary · PDF pages 5-24</p>
+        <p className="kicker">English File Elementary · PDF pages 5-26</p>
         <h2>Start speaking from the first lesson</h2>
         <p>Introductions, verb be, countries, practical English, everyday things, adjectives, feelings, instructions and review.</p>
       </article>
@@ -83,11 +85,13 @@ function Overview() {
           <li>Use present simple affirmative and negative forms.</li>
           <li>Ask present simple questions and talk about jobs.</li>
           <li>Read and discuss opinions about uniforms.</li>
+          <li>Meet people online and show interest in a conversation.</li>
+          <li>Build questions with question words and correct word order.</li>
         </ol>
       </article>
       <article className="panel">
         <h3>Audio note</h3>
-        <p>All recordings used on PDF pages 5-24 are included beside their exercises. Combined activities have a separate player for every original track number.</p>
+        <p>All recordings used on PDF pages 5-26 are included beside their exercises. Combined activities have a separate player for every original track number.</p>
       </article>
     </section>
   );
@@ -923,6 +927,114 @@ function UniformsPage() {
   );
 }
 
+function LoveOnlinePage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="3C · PDF page 25 · Student's Book page 24" title="Love online" />
+      <LessonVisual src="./images/elementary/love-online-profiles.jpg" alt="Online profiles for Kevin and Samantha" caption="Read Kevin's and Samantha's profiles, then cover them and say what you remember" showFull />
+      <OpenPrompts title="Listening 1a: before the first date" prompts={[
+        'What can you remember about Kevin?', 'What can you remember about Samantha?', 'Do you think they are a good match? Why?',
+      ]} />
+      <TrackTask tracks={['2.17']} title="Listening 1b-c: Kevin and Samantha meet">Listen to their first conversation. Find out where Kevin lives, what his job is and what films he likes. Then complete the missing verbs.</TrackTask>
+      <ChoiceGrid title="Listening 1b: what does Kevin say?" questions={[
+        world('1. Where does Kevin live?', 'In Bromley with his mother', ['In Bromley with his mother', 'In central London alone', 'In South London with friends']),
+        world('2. What is his job?', 'He is a chemistry teacher', ['He is a chemistry teacher', 'He is a journalist', 'He works in a cinema']),
+        world('3. What films does he like?', 'Science-fiction films, especially Star Wars', ['Science-fiction films, especially Star Wars', 'Foreign films, especially French films', 'Romantic films and comedies']),
+      ]} />
+      <GapSelect title="Listening 1c: complete the conversation" options={['meet', 'have', 'drink', 'like', 'live', 'do', 'love']} questions={[
+        { prompt: '1. Nice to ___ you. Sorry I\'m late.', answer: 'meet' },
+        { prompt: '2. Let\'s ___ a drink. A beer? Wine?', answer: 'have' },
+        { prompt: '3. I don\'t ___ alcohol at lunchtime.', answer: 'drink' },
+        { prompt: '4. I ___ this place.', answer: 'like' },
+        { prompt: '5. Where do you ___ in South London?', answer: 'live' },
+        { prompt: '6. I ___ with my mother.', answer: 'live' },
+        { prompt: '7. What do you ___?', answer: 'do' },
+        { prompt: '8. You ___ the cinema, Kevin.', answer: 'like' },
+        { prompt: '9. What kind of films do you ___?', answer: 'like' },
+        { prompt: '10. I ___ Star Wars.', answer: 'love' },
+        { prompt: '11. Do you ___ Star Wars?', answer: 'like' },
+      ]} />
+      <TheoryBox title="Showing interest" points={[
+        'React to your partner instead of immediately asking the next question.',
+        'Use Me too when the same thing is true for you.',
+        'Use Really?, How interesting! and What about you? to keep the conversation going.',
+      ]} />
+      <article className="language-hint"><h3>Подсказка</h3><p><strong>Me too</strong> значит «я тоже». <strong>Really?</strong> показывает удивление или интерес, а <strong>What about you?</strong> возвращает вопрос собеседнику.</p></article>
+      <TrackTask tracks={['2.18']} title="Pronunciation 1d: showing interest">Listen and repeat the highlighted reactions. Then practise the restaurant conversation with a partner.</TrackTask>
+      <OpenPrompts title="Conversation practice" prompts={[
+        'I like this place. - ...', 'I live with my mother. - ...', 'I teach chemistry. - ...', 'It is a very interesting job. - ...',
+      ]} compact />
+      <TrackTask tracks={['2.19']} title="Listening 1e-f: the second part">Listen. Do Kevin and Samantha want to meet again? Then mark the statements true or false.</TrackTask>
+      <ChoiceGrid title="Listening 1f: true or false?" questions={[
+        tf('1. Samantha likes science-fiction films.', false),
+        tf('2. They like the same kind of music.', false),
+        tf('3. Their weekends are very different.', true),
+        tf('4. Samantha pays for their lunch.', false),
+      ]} />
+      <OpenPrompts title="Listening 1e, 1f and 1g: discuss" prompts={[
+        'Do they want to meet again? Explain your answer.',
+        'Correct the false statements.',
+        'Is the internet a good place to make friends or meet a partner? Why or why not?',
+      ]} />
+    </section>
+  );
+}
+
+function QuestionWordsPage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="3C · PDF page 26 · Student's Book page 25" title="Questions and first conversations" />
+      <WordOrderExercise title="Grammar 2a: put the words in order" items={[
+        { words: ['want', 'you', 'do', 'drink', 'a'], answer: 'Do you want a drink?' },
+        { words: ['in', 'South', 'live', 'London', 'you', 'do', 'where'], answer: 'Where do you live in South London?' },
+        { words: ['films', 'like', 'kind', 'you', 'of', 'what', 'do'], answer: 'What kind of films do you like?' },
+      ]} />
+      <TheoryBox title="Word order in present simple questions" points={[
+        'Questions without a question word: Do / Does + subject + base verb: Do you work here?',
+        'Questions with a question word: Question word + do / does + subject + base verb: Where do you live?',
+        'Use is / are directly before the subject with be: Where are you from? What is your name?',
+        'Use does for he, she and it, but keep the main verb in the base form: What music does she like?',
+      ]} />
+      <article className="language-hint"><h3>Подсказка</h3><p>Сначала поставьте вопросительное слово, затем <strong>do/does</strong>, потом подлежащее и основной глагол: <strong>Where + do + you + work?</strong> С глаголом <strong>be</strong> вспомогательный глагол не нужен: <strong>Where are you?</strong></p></article>
+      <TrackTask tracks={['2.20']} title="Grammar Bank 3C: word order">Listen to the model questions, check the word order and repeat them.</TrackTask>
+      <ChoiceGrid title="Grammar practice: choose the correct question" questions={[
+        world('1. Ask about somebody\'s home.', 'Where do you live?', ['Where do you live?', 'Where you do live?', 'Where are you live?']),
+        world('2. Ask about somebody\'s job.', 'What do you do?', ['What do you do?', 'What you do?', 'What are you do?']),
+        world('3. Ask about Anna\'s favourite music.', 'What music does Anna like?', ['What music does Anna like?', 'What music Anna likes?', 'What music does Anna likes?']),
+        world('4. Ask about somebody\'s nationality.', 'Where are you from?', ['Where are you from?', 'Where do you from?', 'Where you are from?']),
+        world('5. Ask about Tom\'s workplace.', 'Where does Tom work?', ['Where does Tom work?', 'Where Tom does work?', 'Where does Tom works?']),
+        world('6. Ask about a favourite actor.', 'Who is your favourite actor?', ['Who is your favourite actor?', 'Who does your favourite actor?', 'Who your favourite actor is?']),
+      ]} />
+      <TrackTask tracks={['2.21']} title="Vocabulary and pronunciation 3a: question words">Listen and repeat: How?, How many?, What?, What kind?, When?, Where?, Which?, Who? and Why?</TrackTask>
+      <GapSelect title="Vocabulary 3b: complete the questions" options={['What', 'How', 'How many', 'Which', 'When', 'What kind', 'Where', "Who's", 'Why']} questions={[
+        { prompt: '1. ___ phone do you have?', answer: 'What' },
+        { prompt: '2. ___ old are you?', answer: 'How' },
+        { prompt: '3. ___ brothers and sisters do you have?', answer: 'How many' },
+        { prompt: '4. ___ do you prefer, Saturdays or Sundays?', answer: 'Which' },
+        { prompt: '5. ___ do you have English classes?', answer: 'When' },
+        { prompt: '6. ___ of films do you like?', answer: 'What kind' },
+        { prompt: '7. ___ do you live?', answer: 'Where' },
+        { prompt: '8. ___ your favourite actor?', answer: "Who's" },
+        { prompt: '9. ___ do you like him?', answer: 'Why' },
+      ]} />
+      <TrackTask tracks={['2.22']} title="Pronunciation 3c-d: sentence stress">Listen, check and repeat the nine questions. Copy the rhythm and keep do / does unstressed.</TrackTask>
+      <OpenPrompts title="Vocabulary 3e: interview a partner" prompts={[
+        'Ask all nine questions from exercise 3b.', 'Write one extra follow-up question.', 'Record two things you have in common.',
+      ]} />
+      <LessonVisual src="./images/elementary/love-online-speaking.jpg" alt="Two people talking over coffee" caption="Imagine you meet a new friend online and go out for coffee" showFull />
+      <OpenPrompts title="Speaking 4: write eight questions" prompts={[
+        'Where ... work / study?', 'What sports ... do / watch?', 'What magazines ... read?', 'What TV programmes ... watch?',
+        'What languages ... speak?', 'What kind of music / films / food ... like?', 'Who is your favourite singer / actor?', 'What is your favourite restaurant / TV programme?',
+      ]} compact />
+      <OpenPrompts title="Writing 5: a personal profile" prompts={[
+        'My name, age and city', 'My work or school', 'Things I like', 'Things I do not like', 'What I do at the weekend', 'The kind of person I want to meet',
+      ]} />
+      <TrackTask tracks={['2.23']} title="Song 6: Somethin' Stupid">Listen for question forms, reactions and phrases about relationships.</TrackTask>
+      <OpenPrompts title="Song: listening notes" prompts={['Write one question you hear.', 'Write one phrase about feelings.', 'What is the story of the song?']} compact />
+    </section>
+  );
+}
+
 function JobShowExercise() {
   const rows = [
     ['work outside', 'Tanya', 'It depends'], ['work in the street', 'Not asked', 'Not asked'],
@@ -1214,6 +1326,58 @@ function CardMatchExercise({
         </div>
       </div>
       <p className="result" aria-live="polite">{Object.keys(matches).length}/{pairs.length} matched · {feedback}</p>
+    </InteractiveCard>
+  );
+}
+
+function WordOrderExercise({
+  title,
+  items,
+}: {
+  title: string;
+  items: { words: string[]; answer: string }[];
+}) {
+  const [wordOrders] = useState(() => items.map((item) => shuffleOptions(item.words.map((word, index) => ({ id: index, word })))))
+  const [answers, setAnswers] = useState<Record<number, number[]>>({});
+
+  const normalize = (value: string) => value.toLowerCase().replace(/[^a-z\s]/g, '').replace(/\s+/g, ' ').trim();
+  const buildAnswer = (itemIndex: number) => (answers[itemIndex] ?? [])
+    .map((wordId) => items[itemIndex].words[wordId])
+    .join(' ');
+  const isComplete = (itemIndex: number) => (answers[itemIndex]?.length ?? 0) === items[itemIndex].words.length;
+  const isCorrect = (itemIndex: number) => isComplete(itemIndex)
+    && normalize(buildAnswer(itemIndex)) === normalize(items[itemIndex].answer);
+
+  const addWord = (itemIndex: number, wordId: number) => {
+    setAnswers((current) => ({ ...current, [itemIndex]: [...(current[itemIndex] ?? []), wordId] }));
+  };
+  const removeLastWord = (itemIndex: number) => {
+    setAnswers((current) => ({ ...current, [itemIndex]: (current[itemIndex] ?? []).slice(0, -1) }));
+  };
+
+  return (
+    <InteractiveCard title={title}>
+      <div className="word-order-list">
+        {items.map((item, itemIndex) => {
+          const used = new Set(answers[itemIndex] ?? []);
+          const complete = isComplete(itemIndex);
+          return (
+            <div className={`word-order-item ${complete ? (isCorrect(itemIndex) ? 'correct' : 'wrong') : ''}`} key={item.answer}>
+              <div className="word-order-answer" aria-live="polite">
+                <span>{itemIndex + 1}.</span>
+                <strong>{buildAnswer(itemIndex) || 'Build the question'}</strong>
+              </div>
+              <div className="word-order-bank">
+                {wordOrders[itemIndex].map(({ id, word }) => (
+                  <button disabled={used.has(id)} key={`${word}-${id}`} onClick={() => addWord(itemIndex, id)} type="button">{word}</button>
+                ))}
+              </div>
+              <button className="secondary-action" disabled={!answers[itemIndex]?.length} onClick={() => removeLastWord(itemIndex)} type="button">Undo last word</button>
+            </div>
+          );
+        })}
+      </div>
+      <p className="result">{items.filter((_, index) => isCorrect(index)).length}/{items.length} correct</p>
     </InteractiveCard>
   );
 }

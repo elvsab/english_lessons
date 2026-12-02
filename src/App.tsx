@@ -51,6 +51,8 @@ type ActivityKey =
   | 'elementary-britain-reading'
   | 'elementary-work-play'
   | 'elementary-uniforms'
+  | 'elementary-love-online'
+  | 'elementary-question-words'
   | 'word-building'
   | 'vocabulary';
 
@@ -74,8 +76,8 @@ const lessons: Lesson[] = [
   {
     id: 'elementary',
     title: 'Elementary Start',
-    unit: 'English File · Units 1-3B',
-    tone: 'Introductions, everyday English, present simple, jobs and British life',
+    unit: 'English File · Units 1-3C',
+    tone: 'Introductions, everyday English, present simple, jobs and meeting people',
     sections: [
       { key: 'overview', title: 'Lesson map', eyebrow: 'Start' },
       { key: 'elementary-greetings', title: "My name's Hannah", eyebrow: 'PDF 5' },
@@ -97,6 +99,8 @@ const lessons: Lesson[] = [
       { key: 'elementary-britain-reading', title: 'Britain: reading', eyebrow: 'PDF 22' },
       { key: 'elementary-work-play', title: 'Work and play', eyebrow: 'PDF 23' },
       { key: 'elementary-uniforms', title: 'Uniforms', eyebrow: 'PDF 24' },
+      { key: 'elementary-love-online', title: 'Love online', eyebrow: 'PDF 25' },
+      { key: 'elementary-question-words', title: 'Question words', eyebrow: 'PDF 26' },
       { key: 'vocabulary', title: 'My words', eyebrow: 'Notebook' },
     ],
   },
