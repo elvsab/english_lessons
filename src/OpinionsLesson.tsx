@@ -18,7 +18,7 @@ const audio = Object.fromEntries(
   }),
 ) as Record<string, string>;
 
-function shuffleOptions(options: string[]) {
+function shuffleOptions<T>(options: T[]) {
   const shuffled = [...options];
   for (let index = shuffled.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
@@ -287,7 +287,7 @@ function MediaPage() {
       ]} />
       <AudioCard title="Audio 2.34" description="Listen to seven conversations. Mark B for books, F for films or M for music." src={audio.track34} />
       <UnscoredSelects title="Exercise 1: listening log" prompts={Array.from({ length: 7 }, (_, index) => `Conversation ${index + 1}`)} options={['B · books', 'F · films', 'M · music']} />
-      <GapSelect title="Exercise 2: complete the table headings" options={['Books', 'Films', 'Music']} questions={categoryWords} />
+      <CardMatchExercise title="Exercise 2: match the vocabulary groups to their categories" leftLabel="Vocabulary" rightLabel="Category" pairs={categoryWords.map(({ prompt, answer }) => [prompt, answer])} />
       <TheoryBox title="Words that can cross categories" points={['fantasy, horror and science fiction can describe books or films.', 'musical can be a film, a stage production or an adjective connected with music.', 'soundtrack and a hit connect films and music.']} />
       <AudioCard title="Audio 2.35" description="Listen to soundtrack extracts and decide which film genre each one suggests." src={audio.track35} />
       <UnscoredSelects title="Exercise 3: soundtrack genres" prompts={Array.from({ length: 6 }, (_, index) => `Extract ${index + 1}`)} options={['action', 'comedy', 'gangster', 'horror', 'love story', 'romantic comedy', 'science fiction', 'spy', 'thriller', 'war', 'western']} />
@@ -370,13 +370,13 @@ function AdjectivesPage() {
         { prompt: '9. The review was interesting / interested.', answer: 'interesting', options: ['interesting', 'interested'] },
       ]} />
       <AudioCard title="Audio 2.37" description="Listen and check the adjective choices." src={audio.track37} />
-      <GapSelect title="Exercise 2: complete the adjective pairs" options={['annoyed', 'annoying', 'challenged', 'challenging', 'confused', 'confusing', 'exhausted', 'exhausting', 'relaxed', 'relaxing', 'tired', 'tiring', 'worried', 'worrying']} questions={[
-        { prompt: 'A difficult task makes you feel ___.', answer: 'challenged' },
-        { prompt: 'A task that tests your ability is ___.', answer: 'challenging' },
-        { prompt: 'After a long day, you feel ___.', answer: 'exhausted' },
-        { prompt: 'A long, demanding journey is ___.', answer: 'exhausting' },
-        { prompt: 'A quiet weekend can be ___.', answer: 'relaxing' },
-        { prompt: 'After it, you feel ___.', answer: 'relaxed' },
+      <CardMatchExercise title="Exercise 2: match the descriptions to the adjectives" leftLabel="Description" rightLabel="Adjective" pairs={[
+        ['A difficult task makes you feel...', 'challenged'],
+        ['A task that tests your ability is...', 'challenging'],
+        ['After a long day, you feel...', 'exhausted'],
+        ['A long, demanding journey is...', 'exhausting'],
+        ['A quiet weekend can be...', 'relaxing'],
+        ['After a quiet weekend, you feel...', 'relaxed'],
       ]} />
       <AudioCard title="Audio 2.38" description="Listen, mark the stressed syllable and repeat." src={audio.track38} />
       <GapSelect title="Pronunciation: which syllable is stressed?" options={['1st', '2nd', '3rd']} questions={[
@@ -409,13 +409,13 @@ function PridePage() {
         'Mico calls it the most boring book he has read: he could not relate to the characters and thought the storyline was weak.',
       ]} />
       <OpenPrompts title="Exercise 2: infer the reviewers' scores" prompts={['Jan gives 9/10. What scores from 1-10 would Will, Frank, Agnes and Mico probably give? Explain each score.']} />
-      <GapSelect title="Exercise 3: replace the italicised expressions" options={['central', 'engaging', 'gripping', 'is set', 'storyline', 'thought-provoking']} questions={[
-        { prompt: 'The story takes place in New York.', answer: 'is set' },
-        { prompt: 'One of the main characters is a spy.', answer: 'central' },
-        { prompt: 'The characters are believable and appealing.', answer: 'engaging' },
-        { prompt: 'The plot is complex and full of twists.', answer: 'storyline' },
-        { prompt: 'It was really exciting from start to finish.', answer: 'gripping' },
-        { prompt: 'It was stimulating and intriguing.', answer: 'thought-provoking' },
+      <CardMatchExercise title="Exercise 3: match the expressions to their replacements" leftLabel="Expression" rightLabel="Replacement" pairs={[
+        ['takes place', 'is set'],
+        ['main', 'central'],
+        ['believable and appealing', 'engaging'],
+        ['plot', 'storyline'],
+        ['exciting from start to finish', 'gripping'],
+        ['stimulating and intriguing', 'thought-provoking'],
       ]} />
       <OpenPrompts title="Writing: review a book" prompts={[
         'Title, author and type of book.',
@@ -461,7 +461,7 @@ function PhrasesPage() {
         { prompt: "12. You're ___!", answer: 'right' },
         { prompt: '13. ___ do you think of my new television?', answer: 'What' },
       ]} />
-      <GapSelect title="Exercise 4: classify the useful phrases" options={['Ask for an opinion', 'Give an opinion', 'Agree / partly agree', 'Disagree']} questions={phraseGroups} />
+      <CardMatchExercise title="Exercise 4: match the useful phrases to their functions" leftLabel="Useful phrase" rightLabel="Function" pairs={phraseGroups.map(({ prompt, answer }) => [prompt, answer])} />
       <AudioCard title="Audio 2.40" description="Listen and repeat the phrases. Copy the stress and intonation." src={audio.track40} />
       <OpenPrompts title="Exercise 5: write a short discussion" prompts={['Choose one topic: living abroad, being a woman or a man, public transport, living with parents, or working from home.', 'Write a discussion between three friends. Use at least six phrases from Exercise 4.']} />
     </section>
@@ -473,11 +473,9 @@ function CollocationsPage() {
     <section className="stack">
       <PageTitle eyebrow="Vocabulary Extra · page 83" title="Collocations with opinion, advice and mistake" />
       <TheoryBox title="Collocations" points={['A collocation is a pair or group of words that frequently occur together.', 'Learning give advice or make a decision as one unit makes your English sound more natural.']} />
-      <GapSelect title="Exercise 1: give, make or take?" options={['give', 'make', 'take']} questions={[
-        { prompt: '___ advice', answer: 'give' }, { prompt: '___ an opinion', answer: 'give' },
-        { prompt: '___ a comment', answer: 'make' }, { prompt: '___ a decision', answer: 'make' },
-        { prompt: '___ a mistake', answer: 'make' }, { prompt: '___ action', answer: 'take' },
-        { prompt: '___ advice from somebody', answer: 'take' },
+      <CardMatchExercise title="Exercise 1: match each expression to give, make or take" leftLabel="Expression" rightLabel="Verb" pairs={[
+        ['advice', 'give'], ['an opinion', 'give'], ['a comment', 'make'], ['a decision', 'make'],
+        ['a mistake', 'make'], ['action', 'take'], ['advice from somebody', 'take'],
       ]} />
       <GapSelect title="Exercise 3: opinion and highly" options={['gave their opinions', 'high opinion', 'differences of opinion', 'opinion of', 'highly unlikely', 'spoke very highly']} questions={[
         { prompt: 'The reviewers ___ of the new film.', answer: 'gave their opinions' },
@@ -587,6 +585,59 @@ function GapSelect({ title, questions, options }: { title: string; questions: Ga
         return <div className={`question-row ${value ? (value === question.answer ? 'correct' : 'wrong') : ''}`} key={question.prompt}><span>{question.prompt}</span><ScreenShareSelect value={value} options={orders[question.prompt]} ariaLabel={`Answer for ${question.prompt}`} onChange={(answer) => setAnswers((current) => ({ ...current, [question.prompt]: answer }))} /></div>;
       })}</div>
       <p className="result">{Object.keys(answers).length ? `${correct}/${questions.length} correct` : 'Choose answers to start checking.'}</p>
+    </InteractiveCard>
+  );
+}
+
+function CardMatchExercise({
+  title,
+  pairs,
+  leftLabel = 'Items',
+  rightLabel = 'Matches',
+}: {
+  title: string;
+  pairs: [string, string][];
+  leftLabel?: string;
+  rightLabel?: string;
+}) {
+  const [rightCards] = useState(() => shuffleOptions(pairs.map(([, label], index) => ({ id: index, label }))));
+  const [selectedLeft, setSelectedLeft] = useState<number | null>(null);
+  const [matches, setMatches] = useState<Record<number, number>>({});
+  const [feedback, setFeedback] = useState('Choose a card on the left, then choose its match.');
+  const matchedRightCards = new Set(Object.values(matches));
+
+  const chooseRightCard = (rightId: number, rightLabelText: string) => {
+    if (selectedLeft === null || matchedRightCards.has(rightId)) return;
+    const [leftText, correctLabel] = pairs[selectedLeft];
+    if (rightLabelText === correctLabel) {
+      setMatches((current) => ({ ...current, [selectedLeft]: rightId }));
+      setFeedback(`Correct: ${leftText} - ${rightLabelText}`);
+      setSelectedLeft(null);
+    } else {
+      setFeedback(`Try again: ${leftText} does not match “${rightLabelText}”.`);
+      setSelectedLeft(null);
+    }
+  };
+
+  return (
+    <InteractiveCard title={title}>
+      <div className="card-match-board">
+        <div className="card-match-column">
+          <strong>{leftLabel}</strong>
+          {pairs.map(([leftText], index) => {
+            const isMatched = matches[index] !== undefined;
+            return <button className={`card-match-tile ${selectedLeft === index ? 'selected' : ''} ${isMatched ? 'matched' : ''}`} disabled={isMatched} key={`${leftText}-${index}`} onClick={() => { setSelectedLeft(index); setFeedback(`Now choose the match for “${leftText}”.`); }} type="button">{leftText}</button>;
+          })}
+        </div>
+        <div className="card-match-column">
+          <strong>{rightLabel}</strong>
+          {rightCards.map(({ id, label }) => {
+            const isMatched = matchedRightCards.has(id);
+            return <button className={`card-match-tile ${isMatched ? 'matched' : ''}`} disabled={isMatched} key={`${label}-${id}`} onClick={() => chooseRightCard(id, label)} type="button">{label}</button>;
+          })}
+        </div>
+      </div>
+      <p className="result" aria-live="polite">{Object.keys(matches).length}/{pairs.length} matched · {feedback}</p>
     </InteractiveCard>
   );
 }
