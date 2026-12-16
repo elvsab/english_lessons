@@ -53,6 +53,14 @@ type ActivityKey =
   | 'elementary-uniforms'
   | 'elementary-love-online'
   | 'elementary-question-words'
+  | 'elementary-coffee-office'
+  | 'elementary-family'
+  | 'elementary-family-practice'
+  | 'elementary-daily-life'
+  | 'elementary-time-place'
+  | 'elementary-frequency'
+  | 'elementary-long-life'
+  | 'elementary-review-3-4'
   | 'word-building'
   | 'vocabulary';
 
@@ -76,8 +84,8 @@ const lessons: Lesson[] = [
   {
     id: 'elementary',
     title: 'Elementary Start',
-    unit: 'English File · Units 1-3C',
-    tone: 'Introductions, everyday English, present simple, jobs and meeting people',
+    unit: 'English File · Units 1-4',
+    tone: 'Introductions, everyday English, routines, family, time and healthy living',
     sections: [
       { key: 'overview', title: 'Lesson map', eyebrow: 'Start' },
       { key: 'elementary-greetings', title: "My name's Hannah", eyebrow: 'PDF 5' },
@@ -101,6 +109,14 @@ const lessons: Lesson[] = [
       { key: 'elementary-uniforms', title: 'Uniforms', eyebrow: 'PDF 24' },
       { key: 'elementary-love-online', title: 'Love online', eyebrow: 'PDF 25' },
       { key: 'elementary-question-words', title: 'Question words', eyebrow: 'PDF 26' },
+      { key: 'elementary-coffee-office', title: 'Coffee & first day', eyebrow: 'PDF 28' },
+      { key: 'elementary-family', title: 'Family & possessive s', eyebrow: 'PDF 29' },
+      { key: 'elementary-family-practice', title: 'Family: sounds & speaking', eyebrow: 'PDF 30' },
+      { key: 'elementary-daily-life', title: 'What a life!', eyebrow: 'PDF 31' },
+      { key: 'elementary-time-place', title: 'Time & place', eyebrow: 'PDF 32' },
+      { key: 'elementary-frequency', title: 'How often?', eyebrow: 'PDF 33' },
+      { key: 'elementary-long-life', title: 'Secrets of a long life', eyebrow: 'PDF 34' },
+      { key: 'elementary-review-3-4', title: 'Revise and Check 3-4', eyebrow: 'PDF 35-36' },
       { key: 'vocabulary', title: 'My words', eyebrow: 'Notebook' },
     ],
   },

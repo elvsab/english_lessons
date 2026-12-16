@@ -1368,6 +1368,34 @@ textarea {
   margin-bottom: 0;
 }
 
+.lesson-visual-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.lesson-visual-pair .lesson-visual {
+  margin: 0;
+}
+
+.daily-timeline strong {
+  display: inline-block;
+  min-width: 58px;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+
+.long-life-reading h4 {
+  margin: 20px 0 6px;
+  color: var(--green);
+  font-size: 1rem;
+}
+
+.long-life-reading h4:first-child {
+  margin-top: 0;
+}
+
 .travel-photo-collage {
   display: grid;
   gap: 10px;
@@ -1583,6 +1611,7 @@ textarea {
   .compact-prompts,
   .personal-form,
   .prompt-cards,
+  .lesson-visual-pair,
   .word-collector form {
     grid-template-columns: 1fr;
   }

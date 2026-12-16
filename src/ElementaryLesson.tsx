@@ -52,6 +52,14 @@ export function ElementaryActivity({
     case 'elementary-uniforms': return <UniformsPage />;
     case 'elementary-love-online': return <LoveOnlinePage />;
     case 'elementary-question-words': return <QuestionWordsPage />;
+    case 'elementary-coffee-office': return <CoffeeOfficePage />;
+    case 'elementary-family': return <FamilyPage />;
+    case 'elementary-family-practice': return <FamilyPracticePage />;
+    case 'elementary-daily-life': return <DailyLifePage />;
+    case 'elementary-time-place': return <TimePlacePage />;
+    case 'elementary-frequency': return <FrequencyPage />;
+    case 'elementary-long-life': return <LongLifePage />;
+    case 'elementary-review-3-4': return <UnitFourReviewPage />;
     case 'vocabulary': return <Vocabulary words={savedWords} onRemoveWord={onRemoveWord} />;
     default: return <Overview />;
   }
@@ -61,7 +69,7 @@ function Overview() {
   return (
     <section className="content-grid">
       <article className="panel intro-panel">
-        <p className="kicker">English File Elementary · PDF pages 5-26</p>
+        <p className="kicker">English File Elementary · PDF pages 5-36</p>
         <h2>Start speaking from the first lesson</h2>
         <p>Introductions, verb be, countries, practical English, everyday things, adjectives, feelings, instructions and review.</p>
       </article>
@@ -87,11 +95,17 @@ function Overview() {
           <li>Read and discuss opinions about uniforms.</li>
           <li>Meet people online and show interest in a conversation.</li>
           <li>Build questions with question words and correct word order.</li>
+          <li>Order food and drink, and use social English in an office.</li>
+          <li>Talk about family relationships with Whose...? and possessive 's.</li>
+          <li>Describe everyday routines and use prepositions of time and place.</li>
+          <li>Put adverbs and expressions of frequency in the correct position.</li>
+          <li>Read about healthy routines and the secrets of a long life.</li>
+          <li>Review the grammar, vocabulary and pronunciation from Units 3-4.</li>
         </ol>
       </article>
       <article className="panel">
         <h3>Audio note</h3>
-        <p>All recordings used on PDF pages 5-26 are included beside their exercises. Combined activities have a separate player for every original track number.</p>
+        <p>All recordings used on PDF pages 5-36 are included beside their exercises. Combined activities have a separate player for every original track number.</p>
       </article>
     </section>
   );
@@ -1031,6 +1045,401 @@ function QuestionWordsPage() {
       ]} />
       <TrackTask tracks={['2.23']} title="Song 6: Somethin' Stupid">Listen for question forms, reactions and phrases about relationships.</TrackTask>
       <OpenPrompts title="Song: listening notes" prompts={['Write one question you hear.', 'Write one phrase about feelings.', 'What is the story of the song?']} compact />
+    </section>
+  );
+}
+
+function CoffeeOfficePage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="Practical English · PDF page 28 · Student's Book page 27" title="Coffee to take away: Episode 2" />
+      <TrackTask tracks={['2.26']} title="Buying a coffee 3b">Listen to Rob and Jenny ordering coffee and answer the three questions.</TrackTask>
+      <OpenPrompts title="Listening 3b: what do they order?" prompts={[
+        'What kind of coffee do Rob and Jenny have?', 'What do they have to eat?', 'How much is it?',
+      ]} compact />
+      <GapSelect title="Listening 3c: complete the You Hear phrases" options={['help', 'single', 'regular', 'here', 'please', 'change']} questions={[
+        { prompt: '1. Can I ___ you?', answer: 'help' },
+        { prompt: '2. ___ or double?', answer: 'single' },
+        { prompt: '3. ___ or large?', answer: 'regular' },
+        { prompt: '4. To have ___ or take away?', answer: 'here' },
+        { prompt: "5. That's £12.45, ___.", answer: 'please' },
+        { prompt: '6. And your ___.', answer: 'change' },
+      ]} />
+      <TrackTask tracks={['2.27']} title="Useful phrases 3d">Listen and repeat the customer phrases. Copy the rhythm.</TrackTask>
+      <OpenPrompts title="Speaking 3e-f: café roleplay" prompts={[
+        'Barista: begin with Can I help you?', 'Customer A: invite Customer B to have a drink.',
+        'Customer B: order a drink and something to eat.', 'Swap roles and change the order.',
+      ]} />
+      <LessonVisual src="./images/elementary/unit-4/first-day-office.png" alt="Jenny meeting Karen and Daniel on her first day in the office" caption="First day in the office: Karen, Jenny and Daniel" showFull />
+      <TrackTask tracks={['2.28']} title="First day in the office 4a">Listen to Jenny meeting her new colleagues and answer the questions.</TrackTask>
+      <OpenPrompts title="Listening 4a: first conversations" prompts={[
+        "What's Karen's job?", 'Where in Europe does Jenny have family?', 'Where does she live in New York?',
+        'Does Karen have family in New York?', 'What does Daniel offer Jenny to drink?', "What time is Daniel's next meeting?",
+      ]} compact />
+      <GapSelect title="Social English 4b: who says each phrase?" options={['Rob', 'Karen', 'Daniel']} questions={[
+        { prompt: 'Here we are.', answer: 'Rob' },
+        { prompt: 'Is this your first time in the UK?', answer: 'Karen' },
+        { prompt: 'Would you like something to drink?', answer: 'Daniel' },
+        { prompt: 'Talk to you later.', answer: 'Rob' },
+      ]} />
+      <TrackTask tracks={['2.29']} title="Social English 4c-d">Check who says the phrases, then listen again and repeat them.</TrackTask>
+      <OpenPrompts title="Episode check: Can you...?" prompts={[
+        'Tell the time.', 'Order food and drink in a café.', 'Meet and introduce people.',
+      ]} compact />
+    </section>
+  );
+}
+
+function FamilyPage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="4A · PDF page 29 · Student's Book page 28" title="Is she his wife or his sister?" />
+      <OpenPrompts title="Grammar 1a-b: celebrities and private lives" prompts={[
+        'Rank your interest from 1 to 3: actors, musicians, sports players, royalty, TV stars, politicians.',
+        'What does each celebrity do and where is he or she from?',
+        'Are you interested in these people? Why or why not?',
+      ]} />
+      <div className="lesson-visual-pair">
+        <LessonVisual src="./images/elementary/unit-4/celebrity-family-1.png" alt="Justin Bieber with an unidentified family member" caption="Celebrity family quiz: item 1" showFull />
+        <LessonVisual src="./images/elementary/unit-4/celebrity-family-2.png" alt="Carla Bruni, Lionel Messi, Jack Nicholson and George Clooney with family members" caption="Celebrity family quiz: items 2-5" showFull />
+      </div>
+      <ChoiceGrid title="Grammar 1c: who is the other person?" questions={[
+        world("1. She's Justin Bieber's...", 'mother', ['sister', 'mother']),
+        world("2. He's Carla Bruni's...", 'ex-boyfriend', ['ex-boyfriend', 'ex-husband']),
+        world("3. She's Lionel Messi's...", 'wife', ['wife', 'sister']),
+        world("4. She's Jack Nicholson's...", 'daughter', ['daughter', 'girlfriend']),
+        world("5. He's George Clooney's...", 'father', ['brother', 'father']),
+      ]} />
+      <TrackTask tracks={['2.30']} title="Grammar 1d: listen and check">Check the five relationships. Decide whether 's means is or possession in each sentence.</TrackTask>
+      <TheoryBox title="Whose...? and possessive 's" points={[
+        "Use Whose...? to ask about possession: Whose is the wristband? Whose book is this?",
+        "Add 's to a singular person: George Clooney's wristband, my sister's son.",
+        "With a regular plural ending in -s, add only an apostrophe: my parents' house.",
+        "Do not confuse possession with is: She's my sister = She is. She's my sister's friend = possession after sister.",
+      ]} />
+      <article className="language-hint"><h3>Подсказка</h3><p><strong>Whose?</strong> означает «чей / чья / чьё / чьи». Окончание <strong>'s</strong> после имени показывает владельца: <strong>Anna's phone</strong>. Но в конструкции <strong>Anna's tired</strong> это сокращение от <strong>Anna is</strong>.</p></article>
+      <CardMatchExercise title="Grammar 1f: match the object and its owner" leftLabel="Objects" rightLabel="Owners" pairs={[
+        ['wristband', 'George Clooney'], ['bow tie', 'Jack Nicholson'], ['T-shirt', 'Lionel Messi'], ['sunglasses', 'Carla Bruni'], ['tie', 'Justin Bieber'],
+      ]} />
+      <CardMatchExercise title="Vocabulary 2a: family words" leftLabel="Relationship" rightLabel="Meaning" pairs={[
+        ['grandmother', "your mother's or father's mother"], ['uncle', "your mother's or father's brother"],
+        ['niece', "your brother's or sister's daughter"], ['cousin', "your aunt's or uncle's child"],
+        ['brother-in-law', "your husband's or wife's brother"], ['nephew', "your niece's brother"],
+      ]} />
+      <GapSelect title="Vocabulary 2b: complete the family relationships" options={['grandmother', 'uncle', 'niece', 'cousins', 'brother-in-law', 'nephew']} questions={[
+        { prompt: "1. Your mother's mother is your ___.", answer: 'grandmother' },
+        { prompt: "2. Your father's brother is your ___.", answer: 'uncle' },
+        { prompt: "3. Your brother's or sister's daughter is your ___.", answer: 'niece' },
+        { prompt: "4. Your aunt's children are your ___.", answer: 'cousins' },
+        { prompt: "5. Your husband's or wife's brother is your ___.", answer: 'brother-in-law' },
+        { prompt: "6. Your niece's brother is your ___.", answer: 'nephew' },
+      ]} />
+      <ChoiceGrid title="Extra grammar practice: choose the correct form" questions={[
+        world('1. This is ___ car.', "my parents'", ["my parents'", "my parent's", 'my parents']),
+        world('2. ___ is this coat?', 'Whose', ["Who's", 'Whose', 'Who']),
+        world("3. That's ___ new phone.", "Emma's", ['Emmas', "Emma's", 'Emma is']),
+        world("4. ___ my cousin.", "She's", ['Her', "She's", 'She']),
+        world("5. My ___ names are Leo and Mia.", "children's", ["childrens'", "children's", 'childrens']),
+        world('6. Is this yours or ___?', "Tom's", ['Toms', "Tom's", 'Tom']),
+      ]} />
+    </section>
+  );
+}
+
+function FamilyPracticePage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="4A · PDF page 30 · Student's Book page 29" title="Family: pronunciation and speaking" />
+      <TrackTask tracks={['2.33']} title="Pronunciation 3a: /ʌ/ and the letter o">Listen and repeat: up, mother, brother, son, husband, uncle and cousin.</TrackTask>
+      <GapSelect title="Pronunciation 3c: sort the words by the sound of o" options={['/ʌ/ up', '/əʊ/ phone', '/ɒ/ clock', '/uː/ boot']} questions={[
+        { prompt: 'come', answer: '/ʌ/ up' }, { prompt: 'money', answer: '/ʌ/ up' }, { prompt: 'one', answer: '/ʌ/ up' },
+        { prompt: "don't", answer: '/əʊ/ phone' }, { prompt: 'go', answer: '/əʊ/ phone' }, { prompt: 'home', answer: '/əʊ/ phone' }, { prompt: 'no', answer: '/əʊ/ phone' },
+        { prompt: 'doctor', answer: '/ɒ/ clock' }, { prompt: 'job', answer: '/ɒ/ clock' }, { prompt: 'London', answer: '/ɒ/ clock' }, { prompt: 'model', answer: '/ɒ/ clock' }, { prompt: 'Scotland', answer: '/ɒ/ clock' }, { prompt: 'strong', answer: '/ɒ/ clock' },
+        { prompt: 'do', answer: '/uː/ boot' }, { prompt: 'who', answer: '/uː/ boot' },
+      ]} />
+      <TrackTask tracks={['2.34']} title="Pronunciation 3d">Listen, check the four sound groups and practise saying the words.</TrackTask>
+      <OpenPrompts title="Pronunciation 3e: practise the dialogues" prompts={[
+        "Who's that? - My mother. - She's very young!", "Who are they? - That's my brother and his son.",
+        "Do they live in Scotland? - No, they don't. They live in London.",
+      ]} />
+      <TrackTask tracks={['2.35']} title="Listening 4a-b: photos on Isabel's phone">Listen to Isabel showing family photos. Identify each person's relationship to Isabel, then add names, ages and jobs.</TrackTask>
+      <OpenPrompts title="Listening 4a-b: Isabel's family" prompts={[
+        'Photo 1: relationship, name, age and job', 'Photo 2: relationship, name, age and job',
+        'What other details do you hear?',
+      ]} />
+      <OpenPrompts title="Speaking 4c: show a photo" prompts={[
+        "Who's that?", 'How old is he / she?', 'What does he / she do?', 'Where does he / she live?',
+      ]} compact />
+    </section>
+  );
+}
+
+function DailyLifePage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="4B · PDF page 31 · Student's Book page 30" title="What a life!" />
+      <TrackTask tracks={['2.36']} title="Vocabulary 1a: everyday sounds">Listen and number: get dressed, get up, have breakfast, have a shower, go to work or school, and have a coffee.</TrackTask>
+      <OpenPrompts title="Vocabulary 1a-b: your morning" prompts={[
+        'Write the six activities in the order you hear them.', 'Put the activities in your own usual order.', 'Describe your morning: First I get up, then I...',
+      ]} />
+      <CardMatchExercise title="Vocabulary 1c: match everyday activities and meanings" leftLabel="Activities" rightLabel="Meanings" pairs={[
+        ['get dressed', 'put on your clothes'], ['get up', 'leave your bed'], ['have breakfast', 'eat the first meal of the day'],
+        ['have a shower', 'wash under running water'], ['go to work / school', 'travel to your workplace or classes'], ['have a coffee', 'drink a cup of coffee'],
+      ]} />
+      <TrackTask tracks={['2.38', '2.39']} title="Pronunciation 2a-b: linking">Write the five sentences you hear, then listen again and copy the linked rhythm.</TrackTask>
+      <OpenPrompts title="Pronunciation 2a: dictation" prompts={['Sentence 1', 'Sentence 2', 'Sentence 3', 'Sentence 4', 'Sentence 5']} compact />
+      <LessonVisual src="./images/elementary/unit-4/chef-at-work.png" alt="Nico working as a chef in his restaurant" caption="Nico's working day at the Blue Jar restaurant" showFull />
+      <InteractiveCard title="Reading 3a-b: Father and daughter - Nico's day">
+        <article className="reading-sheet daily-timeline">
+          <p>Nico is a chef and has his own restaurant, the Blue Jar. He lives in Chile with his wife and her three children, aged 16, 12, and 9.</p>
+          <p><strong>06:30</strong> I get up and make breakfast for the children. Then I have breakfast - coffee and cereal - and read the sports section of the paper.</p>
+          <p><strong>07:15</strong> I go to the market to buy fruit and vegetables for the restaurant.</p>
+          <p><strong>08:45</strong> At the restaurant I check the reservations and emails, and plan the special menu. I have my second coffee.</p>
+          <p><strong>10:30</strong> I start cooking. We are busy with breakfast orders and also prepare the food for lunch.</p>
+          <p><strong>12:00</strong> I check the tables and have my third coffee.</p>
+          <p><strong>13:30</strong> Everyone arrives at the same time. I give instructions to the chefs and waiters. We make lunch for 85 people in about an hour and a half.</p>
+          <p><strong>14:45</strong> I talk to the customers and ask if they are happy with the food.</p>
+          <p><strong>15:30</strong> Finally I have lunch. I do not enjoy it very much because I do not have time to relax.</p>
+          <p><strong>16:00</strong> After lunch I go back to the kitchen and plan the evening menu.</p>
+          <p><strong>17:30</strong> I go home to be with the family for a couple of hours. The children do their homework and I make their dinner.</p>
+          <p><strong>19:30</strong> I go back to the restaurant, which is full again, and check everything is OK.</p>
+          <p><strong>22:00</strong> I go home and have a shower. Then I collapse on the sofa with a sandwich and a glass of wine.</p>
+          <p><strong>23:00</strong> I go to bed, ready to start again the next day.</p>
+        </article>
+      </InteractiveCard>
+      <ChoiceGrid title="Reading 3a: how does Nico feel at the end of the day?" questions={[
+        world('Choose the best description.', 'stressed and tired', ['bored and sad', 'stressed and tired', 'relaxed and happy']),
+      ]} />
+      <CardMatchExercise title="Reading 3b: match highlighted language and meanings" leftLabel="From the text" rightLabel="Meanings" pairs={[
+        ['own', 'belonging to him'], ['busy', 'having a lot to do'], ['also', 'too; in addition'], ['everyone', 'all the people'],
+        ["don't enjoy it", 'do not like the experience'], ['after', 'later than something'], ['for a couple of hours', 'for about two hours'],
+        ['go back', 'return'], ['everything', 'all the things'], ['ready', 'prepared'],
+      ]} />
+      <OpenPrompts title="Reading 3c: ask and answer about Nico" prompts={[
+        'What time does Nico get up?', 'How many coffees does he have before lunch?', 'Why is the restaurant stressful at 13:30?',
+        'When does he see his family?', 'What does he do after 22:00?',
+      ]} compact />
+    </section>
+  );
+}
+
+function TimePlacePage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="4B · PDF page 32 · Student's Book page 31" title="Amelia's day: time and place" />
+      <TrackTask tracks={['2.40']} title="Listening 3d: Amelia's school day">Complete the timetable with a word, a number or a time.</TrackTask>
+      <OpenPrompts title="Listening 3d: complete Amelia's timetable" prompts={[
+        'Morning: time she starts school', 'Morning: number of lessons', 'Afternoon: lunch time and minutes for lunch',
+        'Afternoon: number of lessons and finish time', 'Days for extra classes', 'Days and type of sports practice',
+        'Evening: homework and study time', 'Evening: bedtime',
+      ]} compact />
+      <OpenPrompts title="Reading and speaking 3e" prompts={['Whose day is more stressful, Nico’s or Amelia’s?', 'Give two reasons for your answer.']} />
+      <TheoryBox title="Prepositions of time and place" points={[
+        'Use at with exact times and fixed points: at 6.30, at lunchtime, at home, at school.',
+        'Use in with parts of the day and enclosed places: in the morning, in the kitchen, in a flat.',
+        'Use on with days and dates: on Monday, on Wednesdays, on 15 May.',
+        'Use to for movement and destinations: go to work, come to the restaurant. Do not use to before home.',
+      ]} />
+      <article className="language-hint"><h3>Подсказка</h3><p><strong>at</strong> обозначает точку во времени или месте, <strong>in</strong> - период или нахождение внутри, <strong>on</strong> - день, а <strong>to</strong> - движение куда-либо: <strong>at 7.00, in the morning, on Monday, go to school</strong>.</p></article>
+      <GapSelect title="Grammar 4a: complete with in, on, at or to" options={['in', 'on', 'at', 'to']} questions={[
+        { prompt: '1. I get up ___ half past six.', answer: 'at' },
+        { prompt: '2. ___ the morning we usually have five lessons.', answer: 'in' },
+        { prompt: '3. We have lunch ___ school in the cafeteria.', answer: 'at' },
+        { prompt: '4. ___ Mondays and Wednesdays...', answer: 'on' },
+        { prompt: '5. ...I go ___ extra classes.', answer: 'to' },
+      ]} />
+      <TrackTask tracks={['2.41', '2.44']} title="Grammar 4b-d: listen and check">Check the sentences, then say each time phrase with the correct preposition.</TrackTask>
+      <GapSelect title="Extra grammar practice: time and place" options={['in', 'on', 'at', 'to']} questions={[
+        { prompt: '1. My English class is ___ Tuesday.', answer: 'on' }, { prompt: '2. I study ___ the evening.', answer: 'in' },
+        { prompt: '3. We meet ___ 8.15.', answer: 'at' }, { prompt: '4. She works ___ an office.', answer: 'in' },
+        { prompt: '5. They go ___ the gym after work.', answer: 'to' }, { prompt: '6. He is ___ home today.', answer: 'at' },
+        { prompt: '7. I never work ___ the weekend.', answer: 'at' }, { prompt: '8. We go ___ bed at eleven.', answer: 'to' },
+      ]} />
+      <OpenPrompts title="Speaking 5a-b: a typical weekday" prompts={[
+        'What time do you get up?', 'What do you have for breakfast?', 'How do you go to work or school?',
+        'What time do you start and finish?', 'What do you do after work or school?', 'When do you do English homework?',
+        'What time do you go to bed?', 'How do you feel at the end of the day?',
+      ]} compact />
+      <OpenPrompts title="Writing 5c: my favourite day" prompts={[
+        'Which day is your favourite and why?', 'What do you do in the morning?', 'What do you do in the afternoon?',
+        'What do you do in the evening?', 'Use at least four prepositions of time or place.',
+      ]} />
+    </section>
+  );
+}
+
+function FrequencyPage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="4C · PDF page 33 · Student's Book page 32" title="Short life, long life?" />
+      <TrackTask tracks={['2.45']} title="Vocabulary 1a: time words">Complete the definitions, then listen and check.</TrackTask>
+      <GapSelect title="Vocabulary 1a: complete the time units" options={['minute', 'hour', 'day', 'week', 'month', 'year']} questions={[
+        { prompt: '1. Sixty seconds = a ___.', answer: 'minute' }, { prompt: '2. Thirty minutes = half an ___.', answer: 'hour' },
+        { prompt: '3. Sixty minutes = an ___.', answer: 'hour' }, { prompt: '4. Twenty-four hours = a ___.', answer: 'day' },
+        { prompt: '5. Seven days = a ___.', answer: 'week' }, { prompt: '6. Four weeks = a ___.', answer: 'month' },
+        { prompt: '7. Twelve months = a ___.', answer: 'year' },
+      ]} />
+      <LessonVisual src="./images/elementary/unit-4/teenage-lifestyle.png" alt="Article statistics about the unhealthy lifestyles of teenagers" caption="Today's teenagers: find the frequency words and expressions" showFull />
+      <TheoryBox title="Adverbs and expressions of frequency" points={[
+        'Put an adverb before a main verb: I usually have breakfast. They never do sport.',
+        'Put it after verb be: She is often tired. We are hardly ever late.',
+        'Put longer expressions at the end: I go to the cinema once a month.',
+        'Frequency scale: always, usually, often, sometimes, hardly ever, never.',
+      ]} />
+      <article className="language-hint"><h3>Подсказка</h3><p>Наречие частоты ставится <strong>перед обычным глаголом</strong>, но <strong>после be</strong>: <strong>I often walk</strong>, но <strong>I am often tired</strong>. Выражения <strong>every week, twice a month</strong> обычно стоят в конце.</p></article>
+      <ChoiceGrid title="Grammar 2b: choose the correct rule" questions={[
+        world('1. Adverbs of frequency go ___ a main verb.', 'before', ['before', 'after']),
+        world('2. Adverbs of frequency go ___ the verb be.', 'after', ['before', 'after']),
+        world('3. Expressions such as every week usually go ___ a sentence.', 'at the end of', ['at the beginning of', 'at the end of']),
+      ]} />
+      <WordOrderExercise title="Grammar 2c-d: put the frequency phrase in the correct position" items={[
+        { words: ['I', 'never', 'have', 'breakfast'], answer: 'I never have breakfast' },
+        { words: ['She', 'is', 'often', 'tired', 'in the morning'], answer: 'She is often tired in the morning' },
+        { words: ['We', 'go', 'to the cinema', 'once a month'], answer: 'We go to the cinema once a month' },
+        { words: ['Tom', 'usually', 'checks', 'his email', 'after dinner'], answer: 'Tom usually checks his email after dinner' },
+        { words: ['They', 'are', 'hardly ever', 'late'], answer: 'They are hardly ever late' },
+        { words: ['I', 'do', 'housework', 'every Saturday'], answer: 'I do housework every Saturday' },
+      ]} />
+      <TrackTask tracks={['2.50']} title="Pronunciation 3a: the letter h">Listen and repeat: house, how, hardly, healthy, high, have, hungry and happy.</TrackTask>
+      <ChoiceGrid title="Pronunciation 3b: find the word with silent h" questions={[
+        world('Which word has a silent h?', 'hour', ['Harry', 'hairdresser', 'hardly', 'half', 'hour', 'healthy']),
+      ]} />
+      <TrackTask tracks={['2.51']} title="Pronunciation 3b-c">Listen to the sentences, identify the silent h, and practise saying the complete text.</TrackTask>
+      <OpenPrompts title="Speaking 2d: true sentences about you" prompts={[
+        'be late for work or school', 'go to the hairdresser', 'be tired in the morning', 'do housework',
+        'watch the news on TV', 'check your email', 'go to the cinema', 'chat online',
+      ]} compact />
+    </section>
+  );
+}
+
+function LongLifePage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="4C · PDF page 34 · Student's Book page 33" title="The secrets of a long life" />
+      <LessonVisual src="./images/elementary/unit-4/long-life-hero.png" alt="A mountain lake introducing an article about long life" caption="Three places where many people live to be 100" showFull />
+      <OpenPrompts title="Reading 4a: predict five secrets" prompts={[
+        'They have a big family.', "They aren't in a hurry.", 'They sleep eight hours.', 'They have pets.',
+        'They hardly ever eat meat.', 'They drink a little alcohol.', 'They often go to the doctor.',
+        'They work outside.', 'They often see friends.',
+      ]} compact />
+      <InteractiveCard title="Reading 4a: The secrets of a long life">
+        <article className="reading-sheet long-life-reading">
+          <h4>Ecuador</h4>
+          <p>Vilcabamba, a small village in the Andes, is often called the Valley of Long Life. It is not very hot or cold, and the air is clean. People work hard in the fields and do a lot of exercise. They eat a lot of fruit and vegetables and hardly ever eat meat or fish. The river water is rich in minerals. They also have a good social life and often walk to their friends' homes.</p>
+          <h4>Italy</h4>
+          <p>In Ogliastra, a mountain region of Sardinia, one out of every 200 people lives to be 100. Most people work outside in fields and with animals. They eat vegetables and not much meat or fish. They hardly ever take medicine, but usually drink a little grappa before bed. A shepherd says that life is hard, but he is never stressed.</p>
+          <h4>Japan</h4>
+          <p>People in Okinawa do not have big meals. They usually eat vegetables and fish, and often eat soya. They are very active and often work until they are 80 or more, but they relax every day, see friends and meditate. Ushi is 107 and often dances with her daughter. People say their secret is that they are happy, positive and never in a hurry.</p>
+        </article>
+      </InteractiveCard>
+      <GapSelect title="Reading 4b: where are these things important?" options={['Ecuador', 'Italy', 'Japan', 'Italy and Japan']} questions={[
+        { prompt: '1. A special kind of water', answer: 'Ecuador' }, { prompt: '2. A special kind of food', answer: 'Japan' },
+        { prompt: '3. The weather', answer: 'Ecuador' }, { prompt: '4. A special kind of drink', answer: 'Italy and Japan' },
+      ]} />
+      <CardMatchExercise title="Reading 4c: match useful vocabulary" leftLabel="Words" rightLabel="Meanings" pairs={[
+        ['fields', 'land used for growing food'], ['diet', 'the food a person usually eats'], ['rich in minerals', 'containing many natural substances'],
+        ['shepherd', 'a person who looks after sheep'], ['active', 'busy and physically energetic'], ['meditate', 'sit quietly and focus the mind'],
+      ]} />
+      <OpenPrompts title="Reading 4d-e: discuss and interview" prompts={[
+        'Which five habits from the article are common in your country?', 'Do people in your country have a healthy lifestyle?',
+        'How often do you eat fruit and vegetables?', 'How many hours do you sleep?', 'How often do you exercise?',
+        'Do you see friends often?', 'Are you usually in a hurry?',
+      ]} compact />
+      <TrackTask tracks={['2.52']} title="Song 5: Who Wants to Live Forever">Listen and note words connected with time, life and feelings.</TrackTask>
+      <OpenPrompts title="Song notes" prompts={['Write three words connected with time.', 'What question does the song ask?', 'How does the song make you feel?']} compact />
+    </section>
+  );
+}
+
+function UnitFourReviewPage() {
+  return (
+    <section className="stack">
+      <PageTitle eyebrow="Units 3-4 · PDF pages 35-36 · Student's Book pages 34-35" title="Revise and Check 3-4" />
+      <ChoiceGrid title="Grammar: choose a, b or c" questions={[
+        world('1. I ___ live near here.', "don't", ['not', "don't", "doesn't"]),
+        world('2. My sister ___ three children.', 'has', ['has', 'have', 'haves']),
+        world('3. ___ English?', 'Do they speak', ['Are they speak', 'Speak they', 'Do they speak']),
+        world('4. ___ your sister work?', 'Does', ['Does', 'Is', 'Do']),
+        world('5. Do you work here? - Yes, I ___.', 'do', ['work', 'do', 'am']),
+        world('6. What ___? - He’s an engineer.', 'does he do', ['he does', 'does he', 'does he do']),
+        world('7. What languages ___?', 'do you speak', ['speak you', 'do you speak', 'you speak']),
+        world('8. Bill is ___.', "Carla's husband", ["Carla's husband", "husband's Carla", "the Carla's husband"]),
+        world('9. This is my ___ house.', "parents'", ["parent's", "parents'", 'parent']),
+        world('10. ___ is this book?', 'Whose', ["Who's", 'Who', 'Whose']),
+        world('11. We usually have lunch ___ two o’clock.', 'at', ['in', 'on', 'at']),
+        world('12. What time do you go ___ bed?', 'to', ['in', 'to', 'at']),
+        world('13. She ___ late for class.', 'is never', ['never is', 'is never', 'never does']),
+        world('14. I ___.', 'usually get up early', ['usually get up early', 'get usually up early', 'get up usually early']),
+        world('15. I have an English class ___.', 'once a week', ['one a week', 'one the week', 'once a week']),
+      ]} />
+      <GapSelect title="Vocabulary a: complete with at, to, in, on or up" options={['at', 'to', 'in', 'on', 'up']} questions={[
+        { prompt: '1. ___ Saturday night I go to the cinema.', answer: 'on' },
+        { prompt: "2a. I'm a student. I'm ___ university...", answer: 'at' },
+        { prompt: '2b. ...and I live ___ a flat.', answer: 'in' },
+        { prompt: '3. What time do you usually wake ___?', answer: 'up' },
+        { prompt: '4. What time do you go ___ work?', answer: 'to' },
+      ]} />
+      <GapSelect title="Vocabulary b: complete the verb phrases" options={['do', 'get', 'go', 'have', 'listen', 'play', 'read', 'take', 'watch', 'wear']} questions={[
+        { prompt: '1. ___ dressed', answer: 'get' }, { prompt: '2. ___ the dog for a walk', answer: 'take' },
+        { prompt: '3. ___ a shower', answer: 'have' }, { prompt: '4. ___ your homework', answer: 'do' },
+        { prompt: '5. ___ shopping', answer: 'go' }, { prompt: '6. ___ the guitar', answer: 'play' },
+        { prompt: '7. ___ to music', answer: 'listen' }, { prompt: '8. ___ TV', answer: 'watch' },
+        { prompt: '9. ___ the newspaper', answer: 'read' }, { prompt: '10. ___ glasses', answer: 'wear' },
+      ]} />
+      <ChoiceGrid title="Vocabulary c: choose the different word" questions={[
+        world('1. brother · uncle · niece · grandfather', 'niece', ['brother', 'uncle', 'niece', 'grandfather']),
+        world('2. husband · mother-in-law · stepsister · aunt', 'husband', ['husband', 'mother-in-law', 'stepsister', 'aunt']),
+        world('3. musician · doctor · journalist · factory', 'factory', ['musician', 'doctor', 'journalist', 'factory']),
+        world('4. never · early · always · often', 'early', ['never', 'early', 'always', 'often']),
+        world('5. hour · minute · once · second', 'once', ['hour', 'minute', 'once', 'second']),
+      ]} />
+      <GapSelect title="Vocabulary d: complete the questions" options={['How many', 'Who', 'Why', 'What', 'Where']} questions={[
+        { prompt: '1. ___ do you live?', answer: 'Where' }, { prompt: '2. ___ does your father do?', answer: 'What' },
+        { prompt: '3. ___ is your favourite family member?', answer: 'Who' }, { prompt: '4. ___ hours do you work?', answer: 'How many' },
+        { prompt: '5. ___ do you want to learn English?', answer: 'Why' },
+      ]} />
+      <ChoiceGrid title="Pronunciation a: choose the word with a different sound" questions={[
+        world('1. work · here · earn · turn', 'here', ['work', 'here', 'earn', 'turn']),
+        world('2. sometimes · cousin · nurse · uncle', 'nurse', ['sometimes', 'cousin', 'nurse', 'uncle']),
+        world('3. often · home · coffee · doctor', 'home', ['often', 'home', 'coffee', 'doctor']),
+        world('4. father · that · brother · think', 'think', ['father', 'that', 'brother', 'think']),
+        world('5. lives · watches · finishes · relaxes', 'lives', ['lives', 'watches', 'finishes', 'relaxes']),
+      ]} />
+      <ChoiceGrid title="Pronunciation b: mark the stressed syllable" questions={[
+        stress('because', 'second'), stress('dentist', 'first'), stress('unemployed', 'third'), stress('policeman', 'second'), stress('grandmother', 'first'),
+      ]} />
+      <InteractiveCard title="Can you understand this text? Is this the typical British man?">
+        <article className="reading-sheet">
+          <p>Statistics tell us that the typical British man is 40 years old, <strong>1 ___</strong> in a house and is married with two children. He <strong>2 ___</strong> more than 40 hours a week and <strong>3 ___</strong> about £25,000 a year. He <strong>4 ___</strong> between fifty minutes and an hour to and from work every day. He <strong>5 ___</strong> a Ford car and <strong>6 ___</strong> he is a good driver.</p>
+          <p>He <strong>7 ___</strong> less than 30 minutes' exercise a week. He is not a great cook, but <strong>8 ___</strong> how to make four dishes. He <strong>9 ___</strong> three cups of tea a day and during his life he <strong>10 ___</strong> approximately 35,000 biscuits.</p>
+          <p>He <strong>11 ___</strong> eight close friends and more than eighty contacts on his mobile phone. He <strong>12 ___</strong> three TVs, a copy of Queen's Greatest Hits and at least one Harry Potter book. He <strong>13 ___</strong> thirteen hours online every week.</p>
+        </article>
+      </InteractiveCard>
+      <GapSelect title="Reading a: complete the article with the correct verb forms" options={['does', 'drinks', 'drives', 'earns', 'eats', 'has', 'knows', 'lives', 'spends', 'thinks', 'travels', 'works']} questions={[
+        { prompt: 'Gap 1', answer: 'lives' }, { prompt: 'Gap 2', answer: 'works' }, { prompt: 'Gap 3', answer: 'earns' },
+        { prompt: 'Gap 4', answer: 'travels' }, { prompt: 'Gap 5', answer: 'drives' }, { prompt: 'Gap 6', answer: 'thinks' },
+        { prompt: 'Gap 7', answer: 'does' }, { prompt: 'Gap 8', answer: 'knows' }, { prompt: 'Gap 9', answer: 'drinks' },
+        { prompt: 'Gap 10', answer: 'eats' }, { prompt: 'Gap 11', answer: 'has' }, { prompt: 'Gap 12', answer: 'has' },
+        { prompt: 'Gap 13', answer: 'spends' },
+      ]} />
+      <CardMatchExercise title="Reading c: match highlighted language and meanings" leftLabel="Text" rightLabel="Meanings" pairs={[
+        ['more than', 'a larger number or amount'], ['between', 'in the space separating two limits'], ['less than', 'a smaller number or amount'],
+        ['including', 'with something as part of the total'], ['approximately', 'about; not exactly'], ['contacts', 'people saved in a phone'], ['at least', 'not less than'],
+      ]} />
+      <LessonVisual src="./images/elementary/unit-4/street-interviews-3-4.png" alt="Nick, Anya, Alison, Wells and Stacey in street interviews" caption="Listening 2.53: five people in the street" showFull />
+      <TrackTask tracks={['2.53']} title="Can you understand these people?">Listen to Nick, Anya, Alison, Wells and Stacey and choose the correct answers.</TrackTask>
+      <ChoiceGrid title="Listening 2.53: choose the answer" questions={[
+        world('1. Nick works between ___ hours a week.', '40 and 50', ['20 and 30', '30 and 40', '40 and 50']),
+        world("2. Anya's sister is ___.", '20', ['20', '15', '16']),
+        world('3. Alison usually gets up at about ___ at the weekend.', '7.30', ['10.00', '7.00', '7.30']),
+        world('4. Wells ___ does sport.', 'hardly ever', ['hardly ever', 'sometimes', 'often']),
+        world('5. Stacey ___.', 'has two cats', ['has a cat', 'has two cats', "doesn't like cats"]),
+      ]} />
+      <OpenPrompts title="Can you say this in English?" prompts={[
+        'Say where you live and what you do.', 'Say what time you usually get up and go to bed.',
+        'Say what you do on a typical Monday morning.', 'Ask about sports, languages, music and TV programmes.',
+      ]} compact />
     </section>
   );
 }
